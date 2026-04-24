@@ -87,35 +87,134 @@ JavaFX-Chat-master/
 
 ## 실행 방법
 
-### 사전 조건
+### Step 1 — Liberica JDK Full Edition 설치
 
-- **Java**: Liberica JDK Full Edition (JavaFX 포함) 권장
-- **Maven**: 3.6 이상
+이 프로젝트는 **JavaFX가 포함된 JDK** 가 필요합니다.  
+Oracle JDK / OpenJDK는 JavaFX가 빠져 있어 실행이 안 되므로 반드시 아래 링크에서 **Liberica JDK Full** 을 설치해야 합니다.
 
-### 빌드
+1. 다운로드 페이지 접속: **https://bell-sw.com/pages/downloads/**
+2. 버전 선택: `JDK 21 LTS` 또는 `JDK 17 LTS` 권장
+3. Package 항목에서 반드시 **Full JDK** 선택 (Standard JDK ❌)
+4. Windows `.msi` 설치 파일 다운로드 후 실행
+
+설치 확인:
+```powershell
+java -version
+# 출력 예시: OpenJDK version "21.0.x" ... Liberica
+```
+
+---
+
+### Step 2 — Maven 설치
+
+Maven이 없으면 빌드가 안 됩니다.
+
+1. 다운로드: **https://maven.apache.org/download.cgi**
+2. `Binary zip archive` 다운로드 (예: `apache-maven-3.9.x-bin.zip`)
+3. 압축 해제 후 원하는 폴더에 저장 (예: `C:\maven`)
+4. 환경 변수 등록:
+   - 윈도우 검색 → **시스템 환경 변수 편집** → **환경 변수**
+   - **시스템 변수** → **새로 만들기**: `MAVEN_HOME` = `C:\maven`
+   - **Path** 편집 → **새로 만들기**: `%MAVEN_HOME%\bin`
+5. 터미널 재시작 후 확인:
+```powershell
+mvn -version
+# 출력 예시: Apache Maven 3.9.x
+```
+
+---
+
+### Step 3 — 프로젝트 클론
 
 ```powershell
-# PowerShell 기준 — 새 터미널을 열 때마다 실행
-$env:JAVA_HOME = "C:\Users\seoji\Desktop\jdk-26.0.1-full"
+git clone https://github.com/seohuhuhu/Advanced-java-midterm-project.git
+cd Advanced-java-midterm-project
+```
+
+Git이 없다면 https://git-scm.com 에서 설치하거나, GitHub 페이지에서 **Code → Download ZIP** 으로 다운로드해도 됩니다.
+
+---
+
+### Step 4 — JAVA_HOME 설정 및 빌드
+
+터미널을 열 때마다 JAVA_HOME을 Liberica JDK 경로로 지정해야 합니다.
+
+**Liberica JDK 설치 경로 확인 방법:**
+- 윈도우 탐색기에서 `C:\Program Files\BellSoft\` 폴더 열기
+- 설치된 폴더 이름 확인 (예: `LibericaJDK-21-Full`, `LibericaJDK-17-Full` 등)
+
+```powershell
+# ↓ 본인 PC의 Liberica JDK 설치 경로로 변경
+$env:JAVA_HOME = "C:\Program Files\BellSoft\LibericaJDK-21-Full"   # ← 여기 수정
 $env:PATH = "$env:JAVA_HOME\bin;" + $env:PATH
+
+# 설정 확인 (Liberica 가 출력되면 정상)
+java -version
+
+# 빌드
 mvn clean package
 ```
 
-### 서버 실행
+> **빌드 성공 확인:** `BUILD SUCCESS` 메시지가 출력되면 됩니다.
+
+---
+
+### Step 5 — 서버 실행
 
 ```powershell
 java -jar server\target\server-1.0-SNAPSHOT-jar-with-dependencies.jar
 ```
 
-### 클라이언트 실행 (새 터미널)
+서버가 정상 실행되면 아래와 같은 로그가 출력됩니다:
+```
+채팅 서버 시작 | 포트: 9001
+Observer 등록 완료
+MessageBroker 초기화 완료
+UserCredentialStore 초기화 완료
+```
+
+> 서버를 실행한 폴더에 `users.properties` 파일이 자동 생성되며, 회원가입한 유저의 아이디와 SHA-256 해시가 저장됩니다.
+
+---
+
+### Step 6 — 클라이언트 실행
+
+**새 터미널**을 열고 실행합니다. (서버 터미널은 그대로 유지)
 
 ```powershell
+# ↓ Step 4 와 동일하게 본인 경로로 변경
+$env:JAVA_HOME = "C:\Program Files\BellSoft\LibericaJDK-21-Full"   # ← 여기 수정
+$env:PATH = "$env:JAVA_HOME\bin;" + $env:PATH
 java -jar client\target\client-1.0-SNAPSHOT-jar-with-dependencies.jar
 ```
 
-여러 명이 채팅하려면 클라이언트를 여러 번 실행하면 됩니다.
+여러 명이 채팅하려면 새 터미널을 열어서 클라이언트 명령어를 반복 실행하면 됩니다.
 
-> 서버 실행 폴더에 `users.properties` 파일이 자동 생성되며, 등록된 유저의 아이디와 SHA-256 해시가 저장됩니다.
+---
+
+### 처음 실행 시 순서
+
+```
+1. 클라이언트 실행
+2. 회원가입 버튼 클릭 → 아이디 / 비밀번호 입력 → 회원가입
+3. 이후 로그인 버튼으로 접속
+4. Hostname: localhost / Port: 9001 (같은 PC에서 테스트 시)
+```
+
+> 다른 PC에서 접속할 경우 Hostname에 서버 PC의 IP 주소를 입력합니다.  
+> IP 확인: 서버 PC에서 `ipconfig` 실행 → IPv4 주소 확인
+
+---
+
+### 자주 발생하는 오류
+
+| 오류 | 원인 | 해결 |
+|------|------|------|
+| `Error: JavaFX runtime components are missing` | JavaFX 미포함 JDK 사용 | Liberica JDK **Full** 버전으로 재설치 |
+| `No compiler is provided` | JAVA_HOME이 JRE를 가리킴 | JAVA_HOME을 Liberica JDK 경로로 변경 |
+| `Could not connect to server` | 서버가 실행 중이 아님 | 서버 먼저 실행 후 클라이언트 실행 |
+| `mvn: command not found` | Maven PATH 미등록 | Step 2의 환경 변수 설정 재확인 |
+| `BUILD FAILURE` | 빌드 중 서버 JAR 실행 중 | 서버 종료 후 다시 빌드 |
 
 ---
 
