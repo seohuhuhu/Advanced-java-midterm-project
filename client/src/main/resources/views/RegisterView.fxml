@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<BorderPane fx:id="borderPane" maxWidth="350.0" minWidth="350.0" prefHeight="420.0" prefWidth="350.0" xmlns="http://javafx.com/javafx/8.0.40" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.client.login.RegisterController">
+   <right>
+      <GridPane BorderPane.alignment="CENTER">
+         <columnConstraints>
+            <ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES" maxWidth="325.0" minWidth="10.0" prefWidth="103.0" />
+            <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="218.0" minWidth="10.0" prefWidth="210.0" />
+            <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="325.0" minWidth="10.0" prefWidth="103.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="35.0" />
+            <RowConstraints minHeight="10.0" prefHeight="35.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="35.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="50.0" />
+            <RowConstraints minHeight="10.0" prefHeight="50.0" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" />
+            <RowConstraints minHeight="9.0" prefHeight="20.0" />
+         </rowConstraints>
+         <children>
+            <!-- 창 컨트롤 버튼 (최소화 / 닫기) -->
+            <HBox prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="2">
+               <children>
+                  <Button id="MinimizedBtn" contentDisplay="GRAPHIC_ONLY" maxHeight="24.0" maxWidth="68.0" minWidth="45.0" mnemonicParsing="false" onAction="#minimizeWindow" prefHeight="24.0" prefWidth="45.0" stylesheets="@../styles/Login.css">
+                     <cursor><Cursor fx:constant="HAND" /></cursor>
+                  </Button>
+                  <Button id="CloseBtn" contentDisplay="GRAPHIC_ONLY" maxHeight="24.0" maxWidth="68.0" minWidth="45.0" mnemonicParsing="false" onAction="#closeSystem" prefHeight="24.0" prefWidth="45.0" stylesheets="@../styles/Login.css">
+                     <cursor><Cursor fx:constant="HAND" /></cursor>
+                  </Button>
+               </children>
+               <GridPane.margin><Insets right="10.0" top="10.0" /></GridPane.margin>
+            </HBox>
+
+            <!-- 제목 -->
+            <Label text="회원가입" textFill="#f89406" GridPane.columnIndex="1" GridPane.rowIndex="0">
+               <font><Font size="16.0" /></font>
+            </Label>
+
+            <!-- 아이디 -->
+            <Label text="Username: " textFill="#f89406" GridPane.rowIndex="1" />
+            <TextField fx:id="usernameTextfield" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+            <!-- 비밀번호 -->
+            <Label text="Password: " textFill="#f89406" GridPane.rowIndex="2" />
+            <PasswordField fx:id="passwordField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+            <!-- 비밀번호 확인 -->
+            <Label text="Confirm PW: " textFill="#f89406" GridPane.rowIndex="3" />
+            <PasswordField fx:id="confirmPasswordField" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+            <!-- 서버 정보 -->
+            <Label prefHeight="22.0" prefWidth="90.0" text="Server Details" textFill="#f89406" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            <Label text="Hostname: " textAlignment="CENTER" textFill="#f89406" GridPane.rowIndex="5" />
+            <TextField fx:id="hostnameTextfield" prefWidth="188.0" text="localhost" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+            <Label text="Port: " textFill="#f89406" GridPane.rowIndex="6" />
+            <TextField fx:id="portTextfield" prefWidth="149.0" text="9001" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+
+            <!-- 회원가입 버튼 -->
+            <Button id="connectBtn" text="회원가입" mnemonicParsing="false" onAction="#registerButtonAction" stylesheets="@../styles/Login.css" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+
+            <!-- 로그인 화면으로 이동 -->
+            <Button id="connectBtn" text="← 로그인으로" mnemonicParsing="false" onAction="#goToLogin" stylesheets="@../styles/Login.css" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+
+            <!-- 버전 -->
+            <Label text="JavaFX Version 0.3" textFill="#f89406" GridPane.columnIndex="1" GridPane.rowIndex="9">
+               <font><Font size="10.0" /></font>
+            </Label>
+         </children>
+      </GridPane>
+   </right>
+</BorderPane>
