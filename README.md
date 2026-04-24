@@ -1,4 +1,4 @@
-# JavaFX Chat — 채팅봇 · AES 암호화 · 회원가입/로그인 · Observer · Producer-Consumer
+# Java-Chat-System 
 
 ## 프로그램 개요
 
@@ -96,6 +96,10 @@ Oracle JDK / OpenJDK는 JavaFX가 빠져 있어 실행이 안 되므로 반드�
 2. 버전 선택: `JDK 21 LTS` 또는 `JDK 17 LTS` 권장
 3. Package 항목에서 반드시 **Full JDK** 선택 (Standard JDK ❌)
 4. Windows `.msi` 설치 파일 다운로드 후 실행
+5. java가 없다면 java도 추가로 설치
+   1) https://adoptium.net/ 에서 JDK 21 다운로드
+   2) 설치 시 "Add to PATH" 옵션 체크
+   3) 터미널 재시작 후 java -version 재시도
 
 설치 확인:
 ```powershell
@@ -280,8 +284,25 @@ java -jar client\target\client-1.0-SNAPSHOT-jar-with-dependencies.jar
 
 `javax.crypto.Cipher`를 활용한 실제 암호화 기능입니다.
 
-- `/encrypt mykey 안녕하세요` → Base64 암호문 출력
-- `/decrypt mykey [암호문]` → 원본 텍스트 복원
+**사용 예시:**
+
+```
+# 1. 암호화 (키: mykey, 평문: 안녕하세요)
+/encrypt mykey 안녕하세요
+
+# 봇 응답 예시
+[봇] 🔒 AES 암호화 완료: OdzrIQ2YNCfzcZyzrm+3VGIYDCCBAG3a2/5AVgfDOdc=
+
+# 2. 복호화 — /decrypt [암호화할 때 쓴 키] [암호문]
+/decrypt mykey OdzrIQ2YNCfzcZyzrm+3VGIYDCCBAG3a2/5AVgfDOdc=
+
+# 봇 응답 예시
+[봇] 🔓 AES 복호화 완료: 안녕하세요
+```
+
+> 💡 암호문에 공백이 없으므로 키와 암호문 사이 띄어쓰기 한 칸만 구분하면 됩니다.  
+> 암호문을 복사할 때는 말풍선 우클릭 → `📋 텍스트 복사` 기능을 활용하세요.
+
 - 키가 다르면 복호화 실패 → 실제 보안 동작 확인 가능
 - 매번 다른 IV(초기화 벡터)를 사용하므로 동일한 평문도 암호화할 때마다 결과가 달라짐
 
