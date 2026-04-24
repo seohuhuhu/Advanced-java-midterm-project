@@ -132,12 +132,11 @@ public class Server {
                         logger.info(inputmsg.getType() + " - " + inputmsg.getName() + ": " + inputmsg.getMsg());
                         switch (inputmsg.getType()) {
                             case USER:
-                                // '/'로 시작하면 봇 명령어로 처리, 아니면 일반 메시지로 브로드캐스트
+                                // 입력한 메시지를 먼저 브로드캐스트한 뒤 봇 명령어 여부를 판단한다
+                                write(inputmsg);
                                 Optional<String> botReply = commandHandler.handle(inputmsg.getMsg());
                                 if (botReply.isPresent()) {
                                     sendBotMessage(botReply.get());
-                                } else {
-                                    write(inputmsg);
                                 }
                                 break;
                             case VOICE:
